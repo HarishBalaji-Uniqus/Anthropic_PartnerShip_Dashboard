@@ -486,9 +486,9 @@ const $ = (s) => document.querySelector(s);
 const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const today = () => new Date().toISOString().slice(0, 10);
 const vis = (c) => D[c].filter((r) => st.src === "all" || (st.src === "sample" ? r.isSample : !r.isSample));
-const tag = (r) => (r.isSample ? '<span class="tag">Sample</span>' : "");
+const tag = (r) => (r.isSample ? '' : "");
 const anySample = (a) => a.some((r) => r.isSample);
-const sTag = (a) => (anySample(a) ? '<span class="tag">Sample</span>' : "");
+const sTag = (a) => (anySample(a) ? '' : "");
 const fmtDate = (d) => (!d ? "—" : /^\d{4}-\d{2}$/.test(d) ? new Date(d + "-01T00:00").toLocaleDateString("en", { month: "long", year: "numeric" }) : new Date(d + "T00:00").toLocaleDateString("en", { day: "numeric", month: "short", year: "numeric" }));
 const badge = (s) => `<span class="badge ${["certified", "approved", "attended", "done", "completed"].includes(s) ? "ok" : ["unknown", "draft", "declined"].includes(s) ? "warn" : ""}">${esc(s)}</span>`;
 const opts = (list, cur, blank) => (blank != null ? `<option value="">${blank}</option>` : "") + list.map((o) => `<option ${o === cur ? "selected" : ""}>${esc(o)}</option>`).join("");
@@ -611,7 +611,7 @@ function overview() {
   <div class="strip">${stat.map(([sec, l, v, s, sp]) => `<button class="stat" data-sec="${sec}"><span class="lbl">${l}</span><span class="big">${v}</span><span class="sm">${s}</span>${sp}</button>`).join("")}</div>
   <section class="sec"><h3>Certification progress <small>${TARGET} people certified by March 2027</small></h3>
     <div class="flowrow"><div class="donutbox">${donut(items, { center: `${pct}%`, sub: `${cs.certified} of ${TARGET}`, sel: st.cert.status, total: TARGET })}</div>
-      <div class="grow"><div class="bar big-bar" role="img" aria-label="${cs.certified} of ${TARGET} certified"><i style="width:${pct}%"></i></div><p class="sub">${cs.certified} certified so far · ${TARGET - cs.certified > 0 ? TARGET - cs.certified + " to go" : "target reached"}. ${cs.sample ? '<span class="tag">Sample</span>' : ""}</p>${legend(items, st.cert.status)}</div>
+      <div class="grow"><div class="bar big-bar" role="img" aria-label="${cs.certified} of ${TARGET} certified"><i style="width:${pct}%"></i></div><p class="sub">${cs.certified} certified so far · ${TARGET - cs.certified > 0 ? TARGET - cs.certified + " to go" : "target reached"}. ${cs.sample ? '' : ""}</p>${legend(items, st.cert.status)}</div>
       <div class="grow"><h4>Certified by service line</h4>${hbars(teams, st.cert.team)}</div></div></section>
   <section class="sec"><h3>Training <small>click a status to filter the calendar</small></h3>
     <div class="flowrow"><div class="grow">${stat2.length ? hbars(stat2, st.train.status) : empty("No training sessions yet.")}</div><div class="grow"><h4>Coming up</h4>${coming.length ? timelineSvg(coming, "Upcoming sessions and milestones") : '<p class="sub">Nothing is scheduled yet. Schedule a session on the Training tab.</p>'}</div></div></section>
@@ -642,7 +642,7 @@ function usage() {
     ${pts.length ? axisChart(pts, { sel: u.sel, type: u.type, unit: unit === "Unit not provided" ? "" : unit }) : empty("No data in this range.")}</section>
   <section class="sec"><h3>${sel ? `Rows for ${esc(sel.label)}` : "All rows in view"} <small>${rows.length} of ${ug.rows.length}</small> ${sel ? '<button class="linkbtn" data-clear="usage">Clear selection</button>' : ""}</h3>
   <div class="tablewrap"><table><thead><tr><th>Period</th><th>Usage measure</th><th>Amount</th></tr></thead><tbody>
-  ${rows.map((r) => `<tr><td>${esc(r.period)} ${r.isSample ? '<span class="tag">Sample</span>' : ""}</td><td>${esc(r.measure)}</td><td class="amt"><span class="mini"><i style="width:${(Number(r.amount) / mx) * 100}%"></i></span>${fmtN(r.amount)}</td></tr>`).join("") || `<tr><td colspan="3">No rows.</td></tr>`}
+  ${rows.map((r) => `<tr><td>${esc(r.period)} ${r.isSample ? '' : ""}</td><td>${esc(r.measure)}</td><td class="amt"><span class="mini"><i style="width:${(Number(r.amount) / mx) * 100}%"></i></span>${fmtN(r.amount)}</td></tr>`).join("") || `<tr><td colspan="3">No rows.</td></tr>`}
   ${rows.length ? `<tr class="totrow"><td colspan="2">Total shown</td><td>${fmtN(shown)}</td></tr>` : ""}</tbody></table></div></section>`;
 }
 
@@ -659,7 +659,7 @@ function certs() {
   const filtered = c.status || c.team || c.level || c.q;
   return head("Certifications", `People-level tracker toward ${TARGET} certified by March 2027. Click a ring segment or a service line bar to filter the list.`) + certActions + `
   <section class="sec chartsec"><div class="flowrow"><div class="donutbox">${donut(items, { center: `${pct}%`, sub: `${cs.certified} of ${TARGET}`, sel: c.status, total: TARGET })}</div>
-    <div class="grow"><h4>Status</h4>${legend(items, c.status)}<div class="bar big-bar" role="img" aria-label="${cs.certified} of ${TARGET}"><i style="width:${pct}%"></i></div><p class="sub">${cs.certified} of ${TARGET} target (${pct}%). ${cs.sample ? '<span class="tag">Sample</span>' : ""}</p></div>
+    <div class="grow"><h4>Status</h4>${legend(items, c.status)}<div class="bar big-bar" role="img" aria-label="${cs.certified} of ${TARGET}"><i style="width:${pct}%"></i></div><p class="sub">${cs.certified} of ${TARGET} target (${pct}%). ${cs.sample ? '' : ""}</p></div>
     <div class="grow"><h4>People by service line</h4>${hbars(teams, c.team)}</div></div></section>
   <section class="sec listsec" id="certList"><h3>People <small>${cs.certified} certified · ${cs.total - cs.certified} not yet certified</small></h3><div class="toolbar"><span class="seg" role="group" aria-label="List">${[["certified", "Certified", cs.certified], ["pending", "Not yet certified", cs.total - cs.certified]].map(([k, l, n]) => `<button data-clist="${k}" aria-pressed="${c.list === k}">${l} (${n})</button>`).join("")}</span></div>
   <div class="toolbar"><input id="cQ" type="search" placeholder="Search name or email…" aria-label="Search people" value="${esc(c.q)}">
@@ -677,7 +677,7 @@ function drawCerts() {
   const shown = rows.slice(0, c.limit);
   const th = (k, l) => `<th aria-sort="${c.sort === k ? (c.dir > 0 ? "ascending" : "descending") : "none"}"><button data-csort="${k}">${l}${c.sort === k ? (c.dir > 0 ? " ▲" : " ▼") : ""}</button></th>`;
   $("#cTbl").innerHTML = `<div class="tablewrap"><table><thead><tr>${th("name", "Person")}${th("team", "Service Line")}${th("status", "Status")}${th("level", "Level")}<th>Actions</th></tr></thead><tbody>
-  ${shown.map((r) => `<tr><td><b>${esc(r.p.name)}</b> ${r.p.isSample ? '<span class="tag">Sample</span>' : ""}<br><small>${esc(r.p.email)}</small></td><td>${esc(r.p.team) || "Not provided"}</td><td>${badge(r.status)}</td><td>${esc(r.level) || "—"}</td><td class="nowrap"><button class="btn sec sm" data-act="member-edit" data-id="${r.p.id}">Edit</button> <button class="btn sec sm" data-act="member-del" data-id="${r.p.id}" aria-label="Remove ${esc(r.p.name)}">Remove</button></td></tr>`).join("") || `<tr><td colspan="5">No matches.</td></tr>`}</tbody></table></div>
+  ${shown.map((r) => `<tr><td><b>${esc(r.p.name)}</b> ${r.p.isSample ? '' : ""}<br><small>${esc(r.p.email)}</small></td><td>${esc(r.p.team) || "Not provided"}</td><td>${badge(r.status)}</td><td>${esc(r.level) || "—"}</td><td class="nowrap"><button class="btn sec sm" data-act="member-edit" data-id="${r.p.id}">Edit</button> <button class="btn sec sm" data-act="member-del" data-id="${r.p.id}" aria-label="Remove ${esc(r.p.name)}">Remove</button></td></tr>`).join("") || `<tr><td colspan="5">No matches.</td></tr>`}</tbody></table></div>
   <div class="listfoot"><span>Showing <b>${shown.length}</b> of <b>${rows.length}</b> ${c.list === "certified" ? "certified" : "not yet certified"} people</span>${rows.length > shown.length ? `<button class="btn sec sm" data-cmore="25">Show 25 more</button><button class="btn sec sm" data-cmore="all">Show all ${rows.length}</button>` : ""}</div>`;
 }
 
@@ -726,7 +726,7 @@ function training() {
 function drawTraining() {
   const ws = filteredWorkshops(), t = st.train; if (!$("#tAgenda")) return;
   let last = null;
-  $("#tAgenda").innerHTML = `<h3>Agenda</h3>` + (ws.map((w) => { const d = w.date !== last ? `<div class="day">${w.date ? fmtDate(w.date) : "Date to be confirmed"}</div>` : ""; last = w.date; return d + `<button class="ev" data-ws="${w.id}" aria-pressed="${t.sel === w.id}"><b>${esc(w.title)}</b> ${w.isSample ? '<span class="tag">Sample</span>' : ""}<br>${wTime(w) ? esc(wTime(w)) + " · " : ""}${esc(w.audience)} · ${badge(w.status)}</button>`; }).join("") || empty("No sessions match the filters."));
+  $("#tAgenda").innerHTML = `<h3>Agenda</h3>` + (ws.map((w) => { const d = w.date !== last ? `<div class="day">${w.date ? fmtDate(w.date) : "Date to be confirmed"}</div>` : ""; last = w.date; return d + `<button class="ev" data-ws="${w.id}" aria-pressed="${t.sel === w.id}"><b>${esc(w.title)}</b> ${w.isSample ? '' : ""}<br>${wTime(w) ? esc(wTime(w)) + " · " : ""}${esc(w.audience)} · ${badge(w.status)}</button>`; }).join("") || empty("No sessions match the filters."));
   const w = D.workshops.find((x) => x.id === t.sel);
   if (!w) { $("#tDetail").innerHTML = "<h3>Session detail</h3><p>Select a session to schedule it, manage attendees and send invitations.</p>"; return; }
   const att = D.attendees.filter((a) => a.workshopId === w.id), live = !["cancelled", "completed"].includes(w.status), has = !!w.date;
